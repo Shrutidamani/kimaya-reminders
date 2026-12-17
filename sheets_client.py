@@ -220,7 +220,7 @@ class SheetsClient:
                             advance_received_val = float(str(adv_raw).replace(",", "").replace("₹", "").replace("$", "").strip())
                         except Exception:
                             advance_received_val = 0.0
-                advance_received_val = max(0.0, advance_received_val)
+                advance_received_val = abs(advance_received_val)
                 balance_amount_val = max(0.0, amount_val - advance_received_val)
             
             bill_id = f"ROW-{r}"
