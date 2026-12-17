@@ -47,7 +47,7 @@ def format_party_reminder_message(party_name, bills, title="PAYMENT DUE REMINDER
         inv_date = format_to_dd_mm_yyyy(b.get("date") or b.get("Invoice Date", ""))
         due_date = format_to_dd_mm_yyyy(b.get("due_date") or b.get("Due Date", ""))
         amt = float(b.get("amount") or b.get("Bill Amt (₹)") or b.get("Invoice Amt (₹)", 0))
-        adv = float(b.get("advance_received") or b.get("Amount Received (₹)") or b.get("Advance Received (₹)", 0))
+        adv = abs(float(b.get("advance_received") or b.get("Amount Received (₹)") or b.get("Advance Received (₹)", 0)))
         bal = float(b.get("balance_amount") or b.get("Balance Due (₹)") or max(0.0, amt - adv))
         
         days_od = b.get("Days Overdue")
@@ -93,7 +93,7 @@ def format_party_reminder_message(party_name, bills, title="PAYMENT DUE REMINDER
             inv_date = format_to_dd_mm_yyyy(b.get("date") or b.get("Invoice Date", ""))
             due_date = format_to_dd_mm_yyyy(b.get("due_date") or b.get("Due Date", ""))
             amt = float(b.get("amount") or b.get("Bill Amt (₹)") or b.get("Invoice Amt (₹)", 0))
-            adv = float(b.get("advance_received") or b.get("Amount Received (₹)") or b.get("Advance Received (₹)", 0))
+            adv = abs(float(b.get("advance_received") or b.get("Amount Received (₹)") or b.get("Advance Received (₹)", 0)))
             bal = float(b.get("balance_amount") or b.get("Balance Due (₹)") or max(0.0, amt - adv))
             total_balance += bal
             if adv > 0:
@@ -797,7 +797,7 @@ with tab2:
                         help="Enter the amount received in ₹"
                     )
                     try:
-                        new_adv_input = float(str(adv_str).replace(",", "").replace("₹", "").strip())
+                        new_adv_input = abs(float(str(adv_str).replace(",", "").replace("₹", "").strip()))
                     except Exception:
                         new_adv_input = 0.0
                 with col_adv_btn:
